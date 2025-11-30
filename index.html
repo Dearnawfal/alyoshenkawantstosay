@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Protected Content</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 密码输入界面 -->
+    <div id="login-container" class="container">
+        <div class="icon-container">
+            <i class="fas fa-typewriter fa-2x" style="color: var(--ink-color);"></i>
+        </div>
+        <h1>Password Protected</h1>
+        <p>Enter the correct password to unlock the content</p>
+        <form id="password-form">
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn">Unlock</button>
+        </form>
+        <p id="error-message" class="error-message"></p>
+        <button id="admin-entry-btn" class="btn admin-entry-btn">
+            <i class="fas fa-user-shield"></i> Admin Login
+        </button>
+    </div>
+    
+    <!-- 管理员登录界面 -->
+    <div id="admin-login-container" class="container hidden">
+        <div class="icon-container">
+            <i class="fas fa-shield-alt fa-2x" style="color: var(--ink-color);"></i>
+        </div>
+        <h1>Admin Login</h1>
+        <p>Enter admin password to access the control panel</p>
+        
+        <form id="admin-login-form" class="password-form">
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="admin-password" placeholder="Enter admin password" required>
+            </div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        
+        <p id="admin-error-message" class="error-message"></p>
+        
+        <button id="admin-back-btn" class="btn back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Login
+        </button>
+    </div>
+    
+    <!-- 管理员功能界面 -->
+    <div id="admin-panel-container" class="container hidden">
+        <h1>Admin Control Panel</h1>
+        <p>Manage content and passwords</p>
+        
+        <div class="admin-panel">
+            <!-- 创建新内容 -->
+            <div id="create-content-section">
+                <h2>Create New Content</h2>
+                <form id="create-content-form">
+                    <div class="form-group">
+                        <label for="new-password">New Password:</label>
+                        <input type="text" id="new-password" placeholder="Enter new password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="content-title">Content Title:</label>
+                        <input type="text" id="content-title" placeholder="Enter content title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="content-text">Content Text:</label>
+                        <textarea id="content-text" placeholder="Enter content text" rows="6" required></textarea>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn">Create Content</button>
+                        <button type="button" id="admin-logout-btn" class="btn">Logout</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- 查看和编辑已有内容 -->
+            <div id="manage-content-section">
+                <h2>Manage Existing Content</h2>
+                <div id="content-list">
+                    <!-- 内容列表将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <!-- 编辑内容表单 -->
+            <div id="edit-content-section" class="hidden">
+                <h2>Edit Content</h2>
+                <form id="edit-content-form">
+                    <input type="hidden" id="edit-password" readonly>
+                    
+                    <div class="form-group">
+                        <label for="edit-content-title">Content Title:</label>
+                        <input type="text" id="edit-content-title" placeholder="Enter content title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="edit-content-text">Content Text:</label>
+                        <textarea id="edit-content-text" placeholder="Enter content text" rows="6" required></textarea>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn">Save Changes</button>
+                        <button type="button" id="cancel-edit-btn" class="btn">Cancel</button>
+                        <button type="button" id="delete-content-btn" class="btn danger">Delete Content</button>
+                    </div>
+                </form>
+            </div>
+            
+            <p id="admin-success-message" class="success-message"></p>
+            <p id="admin-error-message-panel" class="error-message"></p>
+        </div>
+        
+        <button id="admin-back-to-login-btn" class="btn back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Login
+        </button>
+    </div>
+
+    <!-- 内容展示区域 - 默认隐藏 -->
+    <div id="content-container" class="container hidden">
+        <!-- 内容将根据密码动态显示 -->
+        <div id="content-1" class="content-module hidden">
+            <div class="content-header">
+                <h2>Birthday Wishes</h2>
+            </div>
+            <div class="content-box">
+                <p>亲爱的朋友，祝你生日快乐！🎂</p>
+                <p>在这个特别的日子里，愿你的生活充满阳光和欢笑，所有的梦想都能成真！</p>
+                <p>感谢有你在我生命中，希望我们的友谊地久天长。</p>
+                <div class="quote">
+                    <p>每一个生日都是新的开始，新的祝福，新的希望。</p>
+                </div>
+            </div>
+            <button class="btn back-btn">Back to Login</button>
+        </div>
+        
+        <div id="content-2" class="content-module hidden">
+            <div class="content-header">
+                <h2>Surprise Gift</h2>
+            </div>
+            <div class="content-box">
+                <p>恭喜你找到了隐藏的礼物信息！🎁</p>
+                <p>你的礼物已经准备好了，是你一直想要的那本书 - 《生活的艺术》。</p>
+                <p>我会在聚会时亲手交给你，希望你会喜欢这个惊喜！</p>
+                <div class="highlight">
+                    <p>提示：聚会时间是下周六晚上7点</p>
+                    <p>地点在我家客厅</p>
+                </div>
+            </div>
+            <button class="btn back-btn">Back to Login</button>
+        </div>
+        
+        <div id="content-3" class="content-module hidden">
+            <div class="content-header">
+                <h2>Special Memories</h2>
+            </div>
+            <div class="content-box">
+                <p>这些是我们共同的美好回忆 📸</p>
+                <p>记得去年夏天我们一起去海边的旅行吗？那些无忧无虑的日子真的很美好。</p>
+                <p>还有那次我们一起熬夜准备考试，虽然很累但也很充实。</p>
+                <div class="memory">
+                    <p>好朋友是永远不会被时间和距离分开的。</p>
+                    <p>期待创造更多美好的回忆！</p>
+                </div>
+            </div>
+            <button class="btn back-btn">Back to Login</button>
+        </div>
+        
+        <div id="content-4" class="content-module hidden">
+            <div class="content-header">
+                <h2>Thank You Note</h2>
+            </div>
+            <div class="content-box">
+                <p>谢谢你的电影日历。其实我前一阵子正在犹豫要不要买来着，又一想，2026似乎仍然遥远，于是拖延症发作，不了了之。看到这个就明白你十分懂我哈哈！</p>
+                <p>同时，关于保暖套装：我怀疑你很喜欢看到我戴那个狐狸头套，梦回高中了（望天）。以及，暖宝宝！很适合在闵大荒使用啊。</p>
+                <p>通过把花捧一路回家迅速插入花瓶，我大概延长了它们的生命周期。我的计划是，在它们自然凋落后，把其中一些做成干花。它们不仅有美丽的色彩，而且香气扑鼻，我很少收到这么一大束花，实在是太惊喜了。</p>
+                <div class="quote">
+                    <p>最后，关于那一大叠明信片。当时我把信封放进书包带进了图书馆，在夕阳下打开了它。看到"很担心你变成机器人"时觉得特别有趣，最近在一个仿生人主题的游戏的坑里，的确与这些类人的机器感到有一种共鸣。</p>
+                </div>
+                <p>是我个性的一部分本就是如此，还是我在生活中模仿它们以适应各种任务的要求呢？我不得而知。但是我很高兴会有一个人在乎我是否是一个机器人，这对我十分重要。</p>
+                <p>我接着看到了那么多不同地方的祝福，明信片的封面也似乎分别和他们的话语和字迹对应，我得到了来自"真实的人"的"人的温暖"。这真是太好了，素未谋面的人的祝福让我惊讶而快乐。</p>
+                <div class="highlight">
+                    <p>我最喜欢的礼物就是你送我的这些明信片，这让我觉得作为一个"人"，具备着社会身份存在于人群中说到底或许的确是一件美好的事情。</p>
+                    <p>其实我一直隐隐担心进入大学后，我们会因为专业之别和各自繁忙的生活逐渐疏远，而你又是一个那么有魅力的人，一定会有很多很多朋友吧。</p>
+                    <p>但是我们无法预测明日，此刻就维系着此刻的友谊，这是我们能做的事情。但我仍然希望这段友谊能长久存在。总而言之，一定要常联系互动喔！就把它当作我单方面的请求吧😂。</p>
+                </div>
+            </div>
+            <button class="btn back-btn">Back to Login</button>
+        </div>
+        
+        <div id="content-5" class="content-module hidden">
+            <div class="content-header">
+                <h2>Gift Thanks</h2>
+            </div>
+            <div class="content-box">
+                <p>谢谢你的礼物！实在是很有你的风格呢！</p>
+                <div class="highlight">
+                    <p>就比如说，xwr同学的特点是对特定细节的敏感，我知道c.s.路易斯的生日也是这一天，我还很喜欢他的书！</p>
+                    <p>能想到这个礼物个人化的方式，果然是xjfc*5啊。</p>
+                </div>
+                <p>乘风破浪是否是对当下状态的隐喻与鼓励？无论如何，非常感谢。</p>
+                <div class="quote">
+                    <p>顺便一提，我的母亲看到我把它掏出来的时候以为有活物在里面活动，给吓着了。我觉得这十分好笑，特此告知。</p>
+                </div>
+                <p>最后，或许我还应该向你传达一份额外的谢意：谢谢你附上的福州明信片，在这个阶段，这个明信片对我们家而言有着特别的意义。最近我的福州的老家发生了一些令人不安的事情，这张明信片是我和我妈妈共有的安慰QwQ。实在是太细心了！再次感谢~</p>
+            </div>
+            <button class="btn back-btn">Back to Login</button>
+        </div>
+        
+        <div id="content-6" class="content-module hidden">
+            <div class="content-header">
+                <h2>Card & Album Thanks</h2>
+            </div>
+            <div class="content-box">
+                <p>谢谢你的贺卡！被称为"特别好"的人实在让我感到惶恐，不敢当hh！不过我也会因此想要成为更好的人的~</p>
+                <div class="highlight">
+                    <p>看到专辑的时候实在是太激动了，我之前没舍得给自己买过cd，一下子获得两张如此有收藏价值的专辑的cd，非常高兴，人生更加圆满了！</p>
+                </div>
+                <p>很高兴能一起进入同一所学校，有机会比在浦外多了解你一些。我觉得你是一个有品位而且真性情的人，这实在是太难能可贵的品质。</p>
+                <p>认识你也是我的幸运喔~(*^_^*)我保证一定努力一直和老王做很好的朋友，不过我觉得你在意这件事情本身十分有趣hh</p>
+                <div class="quote">
+                    <p>顺便一提，我当时看到steam空洞骑士打折后，想起你似乎挺喜欢这个游戏，决意相信你的品味入手了！希望未来有时间能打打看...</p>
+                </div>
+            </div>
+            <button class="btn back-btn">Back to Login</button>
+        </div>
+        
+        <div id="content-7" class="content-module hidden">
+            <div class="content-header">
+                <h2>Special Message</h2>
+            </div>
+            <div class="content-box">
+                <p>非常感谢你如此用心的礼物！上了大学之后，我发现时间是如此珍贵... 你大概花了很久写那封长信，制作如此精美的包装吧qwq 你准备礼物时的各种巧思时常让我自惭形秽（）看来我还得继续努力才行~</p>
+                <p>过去的一年对于我们俩来说大概都是充满挑战的一段时光吧！虽然现在我们离得更近了，但是我们真的好久没见面了呀！寒假里一定要一起出去玩哦？怎么样我也要把你从家里拖出来（可恶），或者，如果有什么适合的游戏，也可以线上联机啦！</p>
+                <p>记得你有一次在地铁上跟我说，我激动起来像一个坏掉的机器人哈哈哈！我很喜欢这个描述。事实上，近来我觉得我在日常生活中也更像机器人了hh（淡淡的人机感）但是，你每天给我发的消息会让我觉得我的生活有除了执行任务之外的随性、温暖的另一面，这对我而言是弥足珍贵的，让我觉得我不仅仅是一个机器人而已。</p>
+                <p>随着毕业，你大概要到一个全新的人生阶段了吧？我十分希望你不要去当太劳累的牛马啊。请你一直保持着现在明媚的生命力吧^^ 如果有什么想和我倾诉的，欢迎随时来找我聊！</p>
+                <p>以及，我们一家都觉得你和你妈妈都是特别特别好的人hh 能认识你们实在是我的幸运！ 希望你们之后的生活能一直顺顺利利，平平安安~</p>
+            </div>
+            <button class="btn back-btn">Back to Login</button>
+        </div>
+        
+        <div id="content-8" class="content-module hidden">
+            <div class="content-header">
+                <h2>Roommate Message</h2>
+            </div>
+            <div class="content-box">
+                <p>好萌的盒子！如此用心着实使我受宠若惊。</p>
+                <p>其实我一直因为我所喜欢的内容太过小众猎奇，不好意思和朋友们多说，导致他们大多都不知道我实际上喜欢什么... 因此，非常感谢你愿意在主动从我这里了解我的小众爱好后，给我送礼物，这让我真的很开心~</p>
+                <p>很喜欢你送的小礼物，它们十分精美^^</p>
+                <p>几个月相处下来，我觉得你是一个非常真性情的、善良的人，你总能使我一天的生活不是完全死气沉沉的hh~很高兴能和你成为室友。</p>
+            </div>
+            <button class="btn back-btn">Back to Login</button>
+        </div>
+    </div>
+
+    <!-- 装饰文字 - 左侧 -->
+    <div class="decorative-text left">
+        <div class="decorative-line">What</div>
+        <div class="decorative-line">does</div>
+        <div class="decorative-line">Alyoshenka</div>
+        <div class="decorative-line">want</div>
+    </div>
+    
+    <!-- 装饰文字 - 右侧 -->
+    <div class="decorative-text right">
+        <div class="decorative-line">to</div>
+        <div class="decorative-line">say?</div>
+    </div>
+    
+
+    
+    <script src="script-new.js"></script>
+</body>
+</html>
